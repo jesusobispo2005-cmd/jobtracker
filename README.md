@@ -9,6 +9,8 @@ Aplicación web full stack para llevar el seguimiento de candidaturas de empleo:
 - **Frontend:** Angular, TypeScript, signals y formularios reactivos
 - **Backend:** ASP.NET Core (C#), API REST con controladores
 - **Base de datos:** PostgreSQL con Entity Framework Core y migraciones
+- **Pruebas:** xUnit, pruebas de integración de la API con base de datos en memoria
+- **Contenedores:** Docker y Docker Compose
 - **Control de versiones:** Git y GitHub
 
 ## Qué hace
@@ -22,10 +24,71 @@ Aplicación web full stack para llevar el seguimiento de candidaturas de empleo:
 
 ```
 jobtracker/
-├── backend/JobTracker.Api   # API REST en ASP.NET Core
-├── frontend                 # Aplicación Angular
-└── docs                     # Capturas
+├── backend/
+│   ├── JobTracker.Api         # API REST en ASP.NET Core
+│   └── JobTracker.Api.Tests   # Pruebas de integración (xUnit)
+├── frontend                   # Aplicación Angular
+├── docs                       # Capturas
+└── docker-compose.yml         # Base de datos + API + frontend
 ```
+
+## Cómo ejecutarlo con Docker (recomendado)
+
+Solo necesitas [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+1. Copia el archivo de ejemplo y pon una contraseña para la base de datos:
+
+```bash
+cp .env.example .env
+```
+
+En Windows (PowerShell): `Copy-Item .env.example .env`. Después edita `.env` y cambia el valor de `POSTGRES_PASSWORD`.
+
+2. Arranca todo:
+
+```bash
+docker compose up --build
+```
+
+3. Abre `http://localhost:4200`. La API queda en `http://localhost:5287`.
+
+Las tablas de la base de datos se crean solas al arrancar la API. Para parar: `docker compose down`.
+
+## Cómo ejecutarlo sin Docker
+
+### Requisitos
+
+- .NET SDK 10
+- Node.js (LTS) y Angular CLI
+- PostgreSQL con una base de datos llamada `jobtracker`
+
+### Backend
+
+```bash
+cd backend/JobTracker.Api
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=jobtracker;Username=postgres;Password=TU_CONTRASEÑA"
+dotnet run
+```
+
+La API queda en `http://localhost:5287`.
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+ng serve
+```
+
+Abre `http://localhost:4200`.
+
+## Pruebas
+
+```bash
+dotnet test backend/JobTracker.Api.Tests
+```
+
+Prueban la API completa: listar, crear con validación, actualizar el estado, borrar y errores 404, usando una base de datos en memoria.
 
 ## API
 
@@ -37,43 +100,10 @@ jobtracker/
 | PUT | `/api/JobApplications/{id}` | Actualiza una candidatura |
 | DELETE | `/api/JobApplications/{id}` | Borra una candidatura |
 
-## Cómo ejecutarlo
-
-### Requisitos
-
-- .NET SDK 10
-- Node.js (LTS) y Angular CLI
-- PostgreSQL
-
-### 1. Base de datos
-
-Crea una base de datos llamada `jobtracker` en PostgreSQL.
-
-### 2. Backend
-
-```bash
-cd backend/JobTracker.Api
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=jobtracker;Username=postgres;Password=TU_CONTRASEÑA"
-dotnet ef database update
-dotnet run
-```
-
-La API queda en `http://localhost:5287`.
-
-### 3. Frontend
-
-```bash
-cd frontend
-npm install
-ng serve
-```
-
-Abre `http://localhost:4200`.
-
 ## Próximos pasos
 
-- Pruebas unitarias y de integración
-- Ejecutarlo todo con Docker Compose
+- Pruebas del frontend
+- Integración continua con GitHub Actions
 - Autenticación de usuarios
 - Despliegue en la nube
 
