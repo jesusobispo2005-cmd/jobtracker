@@ -1,5 +1,7 @@
 # JobTracker
 
+[![CI](https://github.com/jesusobispo2005-cmd/jobtracker/actions/workflows/ci.yml/badge.svg)](https://github.com/jesusobispo2005-cmd/jobtracker/actions/workflows/ci.yml)
+
 Aplicación web full stack para llevar el seguimiento de candidaturas de empleo: añadir, filtrar por estado, actualizar y borrar. Nació de una necesidad real: organizar mi propia búsqueda de trabajo como desarrollador junior.
 
 ![Captura de JobTracker](docs/captura.png)
@@ -11,6 +13,7 @@ Aplicación web full stack para llevar el seguimiento de candidaturas de empleo:
 - **Base de datos:** PostgreSQL con Entity Framework Core y migraciones
 - **Pruebas:** xUnit, pruebas de integración de la API con base de datos en memoria
 - **Contenedores:** Docker y Docker Compose
+- **Integración continua:** GitHub Actions (ejecuta las pruebas y compila el frontend en cada subida)
 - **Control de versiones:** Git y GitHub
 
 ## Qué hace
@@ -24,6 +27,7 @@ Aplicación web full stack para llevar el seguimiento de candidaturas de empleo:
 
 ```
 jobtracker/
+├── .github/workflows          # Integración continua (GitHub Actions)
 ├── backend/
 │   ├── JobTracker.Api         # API REST en ASP.NET Core
 │   └── JobTracker.Api.Tests   # Pruebas de integración (xUnit)
@@ -88,7 +92,7 @@ Abre `http://localhost:4200`.
 dotnet test backend/JobTracker.Api.Tests
 ```
 
-Prueban la API completa: listar, crear con validación, actualizar el estado, borrar y errores 404, usando una base de datos en memoria.
+Prueban la API completa: listar, crear con validación, actualizar el estado, borrar y errores 404, usando una base de datos en memoria. Se ejecutan también automáticamente en GitHub Actions en cada subida.
 
 ## API
 
@@ -103,7 +107,6 @@ Prueban la API completa: listar, crear con validación, actualizar el estado, bo
 ## Próximos pasos
 
 - Pruebas del frontend
-- Integración continua con GitHub Actions
 - Autenticación de usuarios
 - Despliegue en la nube
 
